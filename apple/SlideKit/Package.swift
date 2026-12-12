@@ -18,7 +18,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../Vendor/ProUI"),
-        .package(url: "https://github.com/microsoft/onnxruntime-swift-package-manager", exact: "1.24.2"),
+        .package(path: "../Vendor/onnxruntime-swift-package-manager"),
     ],
     targets: [
         .target(
