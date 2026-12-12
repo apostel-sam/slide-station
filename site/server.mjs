@@ -164,7 +164,7 @@ async function handle(req, res) {
   if ((p === "/download/mac" || p === "/download/mac.zip") && get) {
     const release = await latest();
     const asset = p.endsWith(".zip") ? release?.zip : release?.dmg;
-    return redirect(res, asset?.url ?? "https://github.com/Sam-Apostel/slide-station/releases/latest", 302);
+    return redirect(res, asset?.url ?? "https://github.com/apostel-sam/slide-station/releases/latest", 302);
   }
 
   if (p === "/waitlist" && req.method === "POST") {

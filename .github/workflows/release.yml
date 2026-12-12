@@ -12,6 +12,7 @@ on:
       - "tests/**"
       - "apple/**" # the native apps ship separately (TestFlight), not in the desktop release
       - ".github/workflows/apple.yml"
+      - ".github/workflows/testflight.yml"
       - "site/**" # the website deploys on Railway by itself
       - ".github/ISSUE_TEMPLATE/**"
   workflow_dispatch:
@@ -26,8 +27,7 @@ permissions:
 
 jobs:
   mac:
-    # The slide-station label keeps this on the runner registered for this repo.
-    runs-on: [self-hosted, macOS, slide-station]
+    runs-on: [self-hosted, macOS, ios-pipeline]
     timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer

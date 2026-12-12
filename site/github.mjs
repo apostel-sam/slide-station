@@ -1,7 +1,7 @@
 // Releases from GitHub, for the download buttons and the changelog. Every push to main is a release
 // (.github/workflows/release.yml) whose notes are the commit message, so the changelog is those
 // messages, tidied: the PR title instead of "Merge pull request #n from …", housekeeping left out.
-export const REPO = "Sam-Apostel/slide-station";
+export const REPO = "apostel-sam/slide-station";
 
 const TTL = 10 * 60 * 1000; // unauthenticated, GitHub allows 60 requests an hour per IP
 let cache = { at: 0, releases: [] };

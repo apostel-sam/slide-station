@@ -3,7 +3,7 @@
   "productName": "Slide Station",
   "version": "1.0.0",
   "description": "Import, restore and upload Kodak Slide N Scan scans to Immich",
-  "repository": "github:Sam-Apostel/slide-station",
+  "repository": "github:apostel-sam/slide-station",
   "private": true,
   "license": "MIT",
   "main": "main.cjs",
