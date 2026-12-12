@@ -8,7 +8,7 @@
 services:
   slide-station:
     container_name: slide_station
-    build: https://github.com/Sam-Apostel/slide-station.git#main  # or: image: <your registry>/slide-station
+    build: https://github.com/apostel-sam/slide-station.git#main  # or: image: <your registry>/slide-station
     environment:
       # accounts: sign in with an API key of this Immich (reached over the compose network)
       SLIDESTATION_AUTH: immich

@@ -1,0 +1,54 @@
+# Ships to TestFlight through the shared release in apostel-sam/ios-pipeline:
+# archive, sign and upload on the organisation's Mac runner, tag the commit
+# `testflight/<build>`, record the release in T-Minus and set What to Test from
+# the pending notes. Signing uses the key on the Mac, so the only secret here is
+# TMINUS_KEY (the project's full ingest key, for the notes and the release).
+#
+# Every push to main that touches apple/ ships, for iPhone and iPad, the Mac and
+# Apple TV together. "Run workflow" and T-Minus' Ship button do it on demand.
+# This repository is public: never add a pull_request trigger here.
+name: TestFlight
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apple/**"
+      - "!**/*.md"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Ship even if the app didn't change since the last build
+        type: boolean
+        default: false
+      dry-run:
+        description: Archive unsigned; no upload, tag or release
+        type: boolean
+        default: false
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+permissions:
+  # Pushes the testflight/<build> tag after an upload.
+  contents: write
+
+jobs:
+  testflight:
+    uses: apostel-sam/ios-pipeline/.github/workflows/testflight.yml@main
+    with:
+      working-directory: apple
+      xcodegen: true
+      project: SlideStation.xcodeproj
+      scheme: SlideStation
+      also: |
+        SlideStationMac | generic/platform=macOS
+        SlideStationTV | generic/platform=tvOS
+      paths: apple
+      bundle-id: land.sams.slide-station
+      team-id: Y3734CNKQ8
+      force: ${{ inputs.force || false }}
+      dry-run: ${{ inputs.dry-run || false }}
+    secrets:
+      TMINUS_KEY: ${{ secrets.TMINUS_KEY }}

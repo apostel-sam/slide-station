@@ -33,7 +33,7 @@ The docs are in [`docs/`](docs/) and on [the website](https://slide-station.sams
 [iPhone, iPad, Mac and Apple TV](docs/apple-apps.md),
 [self-hosting](docs/self-hosting.md) and [tips](docs/tips.md).
 
-Found a problem? [Open an issue](https://github.com/Sam-Apostel/slide-station/issues).
+Found a problem? [Open an issue](https://github.com/apostel-sam/slide-station/issues).
 
 ## Development
 

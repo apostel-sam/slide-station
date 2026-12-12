@@ -4,7 +4,7 @@ For whoever works on this next (human or coding agent): what exists, why it is b
 the invariants worth keeping, and the traps that already cost time. What's still to do lives in
 `ROADMAP.md`.
 
-Repo: <https://github.com/Sam-Apostel/slide-station> · built around the Kodak Slide N Scan (RODFS50)
+Repo: <https://github.com/apostel-sam/slide-station> · built around the Kodak Slide N Scan (RODFS50)
 and a self-hosted Immich, for collections of thousands of 35mm slides.
 
 ---

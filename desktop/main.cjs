@@ -413,7 +413,7 @@ function buildMenu() {
         { type: "separator" },
         {
           label: "Slide Station on GitHub",
-          click: () => shell.openExternal("https://github.com/Sam-Apostel/slide-station"),
+          click: () => shell.openExternal("https://github.com/apostel-sam/slide-station"),
         },
       ],
     },

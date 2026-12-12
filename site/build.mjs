@@ -7,7 +7,7 @@ import { Marked } from "marked";
 
 const here = import.meta.dirname;
 const repo = path.resolve(here, "..");
-const blob = "https://github.com/Sam-Apostel/slide-station/blob/main/";
+const blob = "https://github.com/apostel-sam/slide-station/blob/main/";
 
 // sidebar order; the title is each file's first heading
 const PAGES = [

@@ -28,7 +28,7 @@ Slide Station treats a camera as another source of scans:
 - **Tethered capture**: install [gphoto2](http://gphoto.org), connect the camera by USB and open
   a tray. The top bar shows a **Capture** button (or press **P**). Each picture goes straight into
   the tray, and a darker shot of the same slide straight after joins it as a bracket. This hasn't
-  been tested with many cameras yet: [reports are welcome](https://github.com/Sam-Apostel/slide-station/issues).
+  been tested with many cameras yet: [reports are welcome](https://github.com/apostel-sam/slide-station/issues).
 
 ## The scanner doesn't show up
 
@@ -39,5 +39,5 @@ Slide Station treats a camera as another source of scans:
 
 ## Something went wrong
 
-[Open an issue on GitHub](https://github.com/Sam-Apostel/slide-station/issues) with what you did and
+[Open an issue on GitHub](https://github.com/apostel-sam/slide-station/issues) with what you did and
 what happened. The version number is in the app menu under *About Slide Station*.

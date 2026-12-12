@@ -51,10 +51,11 @@ SlideKit's and SlideAlbums' tests run on the Mac:
 cd apple/SlideKit && swift test
 ```
 
-TestFlight: `apple/scripts/testflight.sh` archives all three and uploads them, signed with the
-Apple account in Xcode (or an App Store Connect API key in `ASC_KEY_ID` / `ASC_ISSUER_ID` /
-`ASC_KEY_PATH`); the build number is the UTC time. `.github/workflows/apple.yml` runs it for every
-push to main that touches `apple/`.
+TestFlight: `.github/workflows/testflight.yml` ships all three for every push to main that touches
+`apple/`, through the shared release in `apostel-sam/ios-pipeline`. The build number is the UTC
+time, and What to Test comes from the project's pending notes in T-Minus. To upload by hand,
+`apple/scripts/testflight.sh` does the same archives, signed with the Apple account in Xcode (or an
+App Store Connect API key in `ASC_KEY_ID` / `ASC_ISSUER_ID` / `ASC_KEY_PATH`).
 
 The golden fixtures in `SlideKit/Tests/SlideKitTests/Golden` are synthetic slides run through
 `slidestation/imaging.py`; regenerate them with
