@@ -44,6 +44,16 @@ targets:
     sources:
       - path: App
         excludes: [MacCommands.swift]
+    postBuildScripts:
+      # ONNX Runtime is a static library, so it is already inside the app. Xcode still embeds an
+      # empty placeholder framework, built for our iOS version but labelled with ONNX Runtime's own
+      # (15.1), and App Store Connect refuses the upload over the difference. Nothing loads it.
+      - name: Remove the empty ONNX Runtime framework
+        script: rm -rf "$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/onnxruntime.framework"
+        basedOnDependencyAnalysis: false
+        # waits for the copy
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/onnxruntime.framework
     dependencies:
       - package: ProUI
       - package: SlideKit
